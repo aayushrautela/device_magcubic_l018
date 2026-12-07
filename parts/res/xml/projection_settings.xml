@@ -13,7 +13,7 @@
         android:title="@string/orientation"
         android:entries="@array/orientation_entries"
         android:entryValues="@array/orientation_values"
-        android:defaultValue="normal"
+        android:defaultValue="front"
         app:useSimpleSummaryProvider="true" />
 
     <androidx.preference.ListPreference
