@@ -9,6 +9,11 @@
     <string name="project_mode_1">Front projection</string>
     <string name="project_mode_2">Ceiling projection</string>
 
+    <string name="prj_mode">Brightness mode</string>
+    <string name="prj_mode_0">Standard</string>
+    <string name="prj_mode_1">Eco</string>
+    <string name="prj_mode_2">Bright</string>
+
     <string name="keystone">Keystone</string>
     <string name="manual_keystone">Manual Keystone</string>
     <string name="reset_keystone">Reset to defaults</string>

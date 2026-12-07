@@ -10,6 +10,7 @@ import androidx.preference.PreferenceFragmentCompat;
 
 import org.lineageos.projection.keystone.KeystoneController;
 import org.lineageos.projection.rotation.RotationController;
+import org.lineageos.projection.utils.HardwareUtils;
 
 public class ProjectionSettingsFragment extends PreferenceFragmentCompat {
 
@@ -26,6 +27,12 @@ public class ProjectionSettingsFragment extends PreferenceFragmentCompat {
         findPreference("reset_keystone")
                 .setOnPreferenceClickListener(preference -> {
                     KeystoneController.reset(requireContext());
+                    return true;
+                });
+
+        findPreference("prj_mode")
+                .setOnPreferenceChangeListener((preference, newValue) -> {
+                    HardwareUtils.setPrjMode(Integer.parseInt((String) newValue));
                     return true;
                 });
     }

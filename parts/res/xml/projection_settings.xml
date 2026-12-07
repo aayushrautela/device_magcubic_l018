@@ -16,6 +16,14 @@
         android:defaultValue="normal"
         app:useSimpleSummaryProvider="true" />
 
+    <androidx.preference.ListPreference
+        android:key="prj_mode"
+        android:title="@string/prj_mode"
+        android:entries="@array/prj_mode_entries"
+        android:entryValues="@array/prj_mode_values"
+        android:defaultValue="0"
+        app:useSimpleSummaryProvider="true" />
+
     <androidx.preference.PreferenceCategory
         android:key="keystone_category"
         android:title="@string/keystone">

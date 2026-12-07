@@ -13,4 +13,16 @@
         <item>front</item>
         <item>ceiling</item>
     </string-array>
+
+    <string-array name="prj_mode_entries">
+        <item>@string/prj_mode_1</item>
+        <item>@string/prj_mode_0</item>
+        <item>@string/prj_mode_2</item>
+    </string-array>
+
+    <string-array name="prj_mode_values">
+        <item>1</item>
+        <item>0</item>
+        <item>2</item>
+    </string-array>
 </resources>

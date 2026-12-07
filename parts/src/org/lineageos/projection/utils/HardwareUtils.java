@@ -10,6 +10,9 @@ import android.os.SystemProperties;
 import android.util.DisplayMetrics;
 import android.util.Log;
 
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -17,8 +20,12 @@ import java.util.regex.Pattern;
 public final class HardwareUtils {
     private static final String TAG = "HardwareUtils";
 
+    // Keystone
     private static final String PROP_PANEL_SIZE = "persist.vendor.disp.screensize";
     private static final Pattern SIZE_PATTERN = Pattern.compile("(\\d+)\\D+(\\d+)");
+
+    // Brightness
+    private static final String PRJ_MODE = "/sys/class/prj/mode";
 
     private HardwareUtils() {}
 
@@ -68,5 +75,14 @@ public final class HardwareUtils {
     // Rotation
     public static void setFlip(boolean horizontal, boolean vertical) {
         DisplayConfigWrapper.keystoneFlip(horizontal, vertical);
+    }
+
+    // Brightness
+    public static void setPrjMode(int mode) {
+        try (FileOutputStream out = new FileOutputStream(PRJ_MODE)) {
+            out.write((mode + "\n").getBytes(StandardCharsets.US_ASCII));
+        } catch (IOException e) {
+            Log.w(TAG, "setPrjMode " + mode + " failed", e);
+        }
     }
 }
