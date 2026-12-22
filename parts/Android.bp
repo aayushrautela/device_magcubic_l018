@@ -25,4 +25,14 @@ android_app {
         "androidx.fragment_fragment",
         "androidx.preference_preference",
     ],
+
+    jni_libs: ["libprojection_v4l2"],
+}
+
+cc_library_shared {
+    name: "libprojection_v4l2",
+    srcs: ["src/org/lineageos/projection/focus/v4l2_capture.cpp"],
+    shared_libs: ["liblog"],
+    cflags: ["-Wall", "-Werror"],
+    sdk_version: "current",
 }
