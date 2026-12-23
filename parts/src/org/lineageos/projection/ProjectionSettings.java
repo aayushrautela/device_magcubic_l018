@@ -15,6 +15,10 @@ public final class ProjectionSettings {
     public static final String ORIENTATION_NORMAL = "front";
     public static final String ORIENTATION_CEILING = "ceiling";
 
+    // Brightness
+    public static final String KEY_PRJ_MODE = "prj_mode";
+    public static final int DEFAULT_PRJ_MODE = 0;
+
     // Keystone
     public static final String KEY_KEYSTONE_CORNERS = "keystone_corners";
     public static final String KEY_KEYSTONE_ZOOM = "keystone_zoom";
@@ -37,6 +41,16 @@ public final class ProjectionSettings {
     // Orientation
     public static String getOrientation(Context context) {
         return prefs(context).getString(KEY_ORIENTATION, ORIENTATION_NORMAL);
+    }
+
+    // Brightness
+    public static int getPrjMode(Context context) {
+        String value = prefs(context).getString(KEY_PRJ_MODE, String.valueOf(DEFAULT_PRJ_MODE));
+        try {
+            return Integer.parseInt(value);
+        } catch (NumberFormatException e) {
+            return DEFAULT_PRJ_MODE;
+        }
     }
 
     // Keystone
