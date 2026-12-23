@@ -33,10 +33,11 @@ public final class HardwareUtils {
      * @param offsets 8 values, the UI's offset from each corner's home position.
      *                Order: TL x,y, TR x,y, BL x,y, BR x,y.
      */
-    public static void setKeystoneCorners(Context context, int[] offsets) {
+    public static void setKeystoneCorners(Context context, int[] offsets,
+                                          float zoomX, float zoomY) {
         int[] p = offsetsToPanelCorners(panelSize(context), offsets);
         DisplayConfigWrapper.keystoneSetCoordinates(
-                p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7]);
+                zoomX, zoomY, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7]);
     }
 
     /**
