@@ -13,4 +13,8 @@
     <string name="manual_keystone">Manual Keystone</string>
     <string name="digital_zoom">Digital zoom</string>
     <string name="reset_keystone">Reset to defaults</string>
+    <string name="auto_keystone">Auto keystone</string>
+    <string name="auto_keystone_summary">Correct the picture automatically from the tilt sensor</string>
+    <string name="sensor_axis_map">Sensor axis mapping</string>
+    <string name="sensor_axis_map_hint">Source axes for x,y,z and their signs, e.g. 0,1,2,1,1,1</string>
 </resources>

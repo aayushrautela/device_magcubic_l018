@@ -45,6 +45,18 @@
             app:seekBarIncrement="1"
             app:showSeekBarValue="true" />
 
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="auto_keystone"
+            android:title="@string/auto_keystone"
+            android:summary="@string/auto_keystone_summary"
+            android:defaultValue="false" />
+
+        <androidx.preference.EditTextPreference
+            android:key="sensor_axis_map"
+            android:title="@string/sensor_axis_map"
+            android:defaultValue="1,0,2,1,1,-1"
+            android:dialogMessage="@string/sensor_axis_map_hint" />
+
         <androidx.preference.Preference
             android:key="reset_keystone"
             android:title="@string/reset_keystone" />

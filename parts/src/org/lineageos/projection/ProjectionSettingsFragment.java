@@ -8,6 +8,7 @@ package org.lineageos.projection;
 import android.os.Bundle;
 import androidx.preference.PreferenceFragmentCompat;
 
+import org.lineageos.projection.keystone.AutoKeystoneService;
 import org.lineageos.projection.keystone.KeystoneController;
 import org.lineageos.projection.rotation.RotationController;
 import org.lineageos.projection.utils.HardwareUtils;
@@ -35,6 +36,16 @@ public class ProjectionSettingsFragment extends PreferenceFragmentCompat {
         findPreference("reset_keystone")
                 .setOnPreferenceClickListener(preference -> {
                     KeystoneController.reset(requireContext());
+                    return true;
+                });
+
+        findPreference(ProjectionSettings.KEY_AUTO_KEYSTONE)
+                .setOnPreferenceChangeListener((preference, newValue) -> {
+                    if (Boolean.TRUE.equals(newValue)) {
+                        AutoKeystoneService.start(requireContext());
+                    } else {
+                        AutoKeystoneService.stop(requireContext());
+                    }
                     return true;
                 });
 
