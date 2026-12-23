@@ -9,6 +9,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 
+import org.lineageos.projection.focus.FocusTriggerService;
 import org.lineageos.projection.keystone.KeystoneController;
 import org.lineageos.projection.rotation.RotationController;
 import org.lineageos.projection.utils.HardwareUtils;
@@ -20,5 +21,6 @@ public class BootCompletedReceiver extends BroadcastReceiver {
         RotationController.apply(ProjectionSettings.getOrientation(context));
         KeystoneController.applySaved(context);
         HardwareUtils.setPrjMode(ProjectionSettings.getPrjMode(context));
+        context.startService(new Intent(context, FocusTriggerService.class));
     }
 }

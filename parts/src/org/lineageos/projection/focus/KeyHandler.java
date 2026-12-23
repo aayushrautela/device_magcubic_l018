@@ -28,6 +28,7 @@ public class KeyHandler implements DeviceKeyHandler {
     private static final int DOWN_TAP = 0x901, DOWN_HOLD = 0x982;
 
     private final Handler mWorker;
+    private final Context mContext;
     private volatile int mHoldValue;   // 0 = idle
 
     private final Runnable mRepeat = new Runnable() {
@@ -35,12 +36,17 @@ public class KeyHandler implements DeviceKeyHandler {
         public void run() {
             int v = mHoldValue;
             if (v == 0) return;
+            if (FocusCoordinator.isRunning(mContext)) {
+                mHoldValue = 0;
+                return;
+            }
             write(v);
             mWorker.postDelayed(this, REPEAT_MS);
         }
     };
 
     public KeyHandler(Context context) {
+        mContext = context;
         HandlerThread thread = new HandlerThread("projection-focus");
         thread.start();
         mWorker = new Handler(thread.getLooper());
@@ -64,6 +70,14 @@ public class KeyHandler implements DeviceKeyHandler {
 
         if (event.getAction() == KeyEvent.ACTION_DOWN) {
             if (event.getRepeatCount() == 0) {
+                if (FocusCoordinator.isRunning(mContext)) {
+                    // Let the autofocus search stop and release the motor;
+                    // this press is consumed as the cancel gesture.
+                    FocusCoordinator.requestCancel(mContext);
+                    mHoldValue = 0;
+                    mWorker.removeCallbacks(mRepeat);
+                    return null;
+                }
                 mHoldValue = hold;
                 mWorker.removeCallbacks(mRepeat);
                 mWorker.post(() -> write(tap));

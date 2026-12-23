@@ -13,4 +13,7 @@
     <string name="manual_keystone">Manual Keystone</string>
     <string name="digital_zoom">Digital zoom</string>
     <string name="reset_keystone">Reset to defaults</string>
+    <string name="autofocus">Autofocus</string>
+    <string name="test_autofocus">Test autofocus</string>
+    <string name="test_autofocus_summary">Start one autofocus run</string>
 </resources>
