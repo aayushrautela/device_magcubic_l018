@@ -6,13 +6,51 @@
 package org.lineageos.projection;
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
+
+import androidx.preference.ListPreference;
+import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceFragmentCompat;
+import androidx.preference.SeekBarPreference;
 
 import org.lineageos.projection.keystone.KeystoneController;
+import org.lineageos.projection.picture.PQControlWrapper;
 import org.lineageos.projection.rotation.RotationController;
 import org.lineageos.projection.utils.HardwareUtils;
 
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 public class ProjectionSettingsFragment extends PreferenceFragmentCompat {
+    private static final String TAG = "ProjectionSettings";
+
+    private static final String KEY_PICTURE = "picture_category";
+    private static final String KEY_PICTURE_CUSTOM = "picture_custom_category";
+    private static final String KEY_PICTURE_MODE = "picture_mode";
+
+    private static final String MODE_CUSTOM = "custom";
+
+    // Slider preference keys, parallel to PQ_IDS
+    private static final String[] PQ_KEYS = {
+            "pq_brightness", "pq_contrast", "pq_saturation", "pq_hue", "pq_sharpness",
+            "pq_backlight", "pq_tnr", "pq_snr", "pq_gamma", "pq_color_temperature",
+            "pq_dci", "pq_black_extension", "pq_dynamic_backlight",
+    };
+    private static final int[] PQ_IDS = {
+            PQControlWrapper.PQ_BRIGHTNESS, PQControlWrapper.PQ_CONTRAST,
+            PQControlWrapper.PQ_SATURATION, PQControlWrapper.PQ_HUE,
+            PQControlWrapper.PQ_SHARPNESS, PQControlWrapper.PQ_BACKLIGHT,
+            PQControlWrapper.PQ_TNR, PQControlWrapper.PQ_SNR,
+            PQControlWrapper.PQ_GAMMA, PQControlWrapper.PQ_COLOR_TEMPERATURE,
+            PQControlWrapper.PQ_DCI, PQControlWrapper.PQ_BLACK_EXTENSION,
+            PQControlWrapper.PQ_DYNAMIC_BACKLIGHT,
+    };
+
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
+    private ExecutorService mExecutor;
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
@@ -43,5 +81,125 @@ public class ProjectionSettingsFragment extends PreferenceFragmentCompat {
                     HardwareUtils.setPrjMode(Integer.parseInt((String) newValue));
                     return true;
                 });
+
+        setupPicture();
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        if (mExecutor != null) {
+            mExecutor.shutdown();
+            mExecutor = null;
+        }
+    }
+
+    private void setupPicture() {
+        if (mExecutor != null) {
+            mExecutor.shutdown();
+        }
+        mExecutor = Executors.newSingleThreadExecutor();
+        final ExecutorService executor = mExecutor;
+
+        final PreferenceCategory picture = findPreference(KEY_PICTURE);
+        final PreferenceCategory custom = findPreference(KEY_PICTURE_CUSTOM);
+        final ListPreference mode = findPreference(KEY_PICTURE_MODE);
+
+        // Only shown for the custom mode, and only once we know it is active
+        if (custom != null) {
+            custom.setVisible(false);
+        }
+
+        if (mode != null) {
+            mode.setOnPreferenceChangeListener((preference, newValue) -> {
+                String name = (String) newValue;
+                ProjectionSettings.setPictureMode(requireContext(), name);
+                executor.execute(() -> {
+                    int ret = PQControlWrapper.setPictureModeByName(name);
+                    Log.d(TAG, "setPictureModeByName(" + name + ") = " + ret);
+                    String current = normalizeMode(PQControlWrapper.getPictureModeName());
+                    boolean isCustom = MODE_CUSTOM.equals(current);
+                    if (isCustom) {
+                        refreshPictureValues();
+                    }
+                    mHandler.post(() -> {
+                        if (!isAdded()) return;
+                        if (current != null) mode.setValue(current);
+                        updateCustomVisibility(custom, isCustom);
+                    });
+                });
+                return true;
+            });
+        }
+
+        for (int i = 0; i < PQ_KEYS.length; i++) {
+            bindPqSeekBar(PQ_KEYS[i], PQ_IDS[i]);
+        }
+
+        executor.execute(() -> {
+            if (!PQControlWrapper.isAvailable()) {
+                Log.w(TAG, "TV server unavailable, hiding picture settings");
+                mHandler.post(() -> {
+                    if (!isAdded()) return;
+                    if (picture != null) getPreferenceScreen().removePreference(picture);
+                    if (custom != null) getPreferenceScreen().removePreference(custom);
+                });
+                return;
+            }
+
+            String current = normalizeMode(PQControlWrapper.getPictureModeName());
+            boolean isCustom = MODE_CUSTOM.equals(current);
+            mHandler.post(() -> {
+                if (!isAdded()) return;
+                if (mode != null && current != null) mode.setValue(current);
+                updateCustomVisibility(custom, isCustom);
+            });
+            if (isCustom) {
+                refreshPictureValues();
+            }
+        });
+    }
+
+    private void bindPqSeekBar(String key, int pqId) {
+        SeekBarPreference pref = findPreference(key);
+        if (pref == null) return;
+        pref.setOnPreferenceChangeListener((preference, newValue) -> {
+            int value = (Integer) newValue;
+            if (mExecutor != null) {
+                mExecutor.execute(() -> PQControlWrapper.setPQValue(pqId, value));
+            }
+            return true;
+        });
+    }
+
+    /** Reads the current values from the TV server and updates the UI. */
+    private void refreshPictureValues() {
+        int[] values = new int[PQ_IDS.length];
+        for (int i = 0; i < PQ_IDS.length; i++) {
+            values[i] = PQControlWrapper.getPQValue(PQ_IDS[i]);
+        }
+
+        mHandler.post(() -> {
+            if (!isAdded()) return;
+            for (int i = 0; i < PQ_KEYS.length; i++) {
+                SeekBarPreference pref = findPreference(PQ_KEYS[i]);
+                if (pref != null && values[i] >= 0) {
+                    pref.setValue(values[i]);
+                }
+            }
+        });
+    }
+
+    private static void updateCustomVisibility(PreferenceCategory custom, boolean visible) {
+        if (custom != null) {
+            custom.setVisible(visible);
+        }
+    }
+
+    /** The TV server reports names like "custom_hdmi1"; map them onto our mode list. */
+    private static String normalizeMode(String name) {
+        if (name == null) return null;
+        String mode = name.toLowerCase(Locale.ROOT);
+        return mode.startsWith(MODE_CUSTOM) ? MODE_CUSTOM : mode;
     }
 }

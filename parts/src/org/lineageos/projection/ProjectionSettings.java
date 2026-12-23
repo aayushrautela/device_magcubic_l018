@@ -15,6 +15,9 @@ public final class ProjectionSettings {
     public static final String ORIENTATION_NORMAL = "front";
     public static final String ORIENTATION_CEILING = "ceiling";
 
+    // Picture
+    public static final String KEY_PICTURE_MODE = "picture_mode_saved";
+
     // Keystone
     public static final String KEY_KEYSTONE_CORNERS = "keystone_corners";
     public static final String KEY_KEYSTONE_ZOOM = "keystone_zoom";
@@ -37,6 +40,16 @@ public final class ProjectionSettings {
     // Orientation
     public static String getOrientation(Context context) {
         return prefs(context).getString(KEY_ORIENTATION, ORIENTATION_NORMAL);
+    }
+
+    // Picture
+    /** Last picture mode picked by the user, or null if none was ever picked. */
+    public static String getPictureMode(Context context) {
+        return prefs(context).getString(KEY_PICTURE_MODE, null);
+    }
+
+    public static void setPictureMode(Context context, String mode) {
+        prefs(context).edit().putString(KEY_PICTURE_MODE, mode).apply();
     }
 
     // Keystone
