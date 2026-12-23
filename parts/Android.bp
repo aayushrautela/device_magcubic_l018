@@ -3,12 +3,30 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 
+cc_prebuilt_library_shared {
+    name: "libduRYXtp",
+
+    arch: {
+        arm: {
+            srcs: ["libs/armeabi-v7a/libduRYXtp.so"],
+        },
+    },
+
+    compile_multilib: "32",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
+
 android_app {
     name: "ProjectionParts",
 
     manifest: "AndroidManifest.xml",
     srcs: ["src/**/*.java"],
     resource_dirs: ["res"],
+
+    jni_libs: ["libduRYXtp"],
 
     platform_apis: true,
     certificate: "platform",

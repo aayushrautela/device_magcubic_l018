@@ -11,6 +11,7 @@ import android.content.Intent;
 
 import org.lineageos.projection.audio.EQControlWrapper;
 import org.lineageos.projection.focus.FocusTriggerService;
+import org.lineageos.projection.keystone.AutoKeystoneService;
 import org.lineageos.projection.keystone.KeystoneController;
 import org.lineageos.projection.rotation.RotationController;
 import org.lineageos.projection.utils.HardwareUtils;
@@ -24,6 +25,9 @@ public class BootCompletedReceiver extends BroadcastReceiver {
         HardwareUtils.setPrjMode(ProjectionSettings.getPrjMode(context));
         context.startService(new Intent(context, FocusTriggerService.class));
         applySavedEqualizer(context);
+        if (ProjectionSettings.getAutoKeystone(context)) {
+            AutoKeystoneService.start(context);
+        }
     }
 
     /**

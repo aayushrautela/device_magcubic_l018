@@ -17,6 +17,7 @@ import androidx.preference.SeekBarPreference;
 
 import org.lineageos.projection.audio.EQControlWrapper;
 import org.lineageos.projection.focus.FocusAutofocusService;
+import org.lineageos.projection.keystone.AutoKeystoneService;
 import org.lineageos.projection.keystone.KeystoneController;
 import org.lineageos.projection.rotation.RotationController;
 import org.lineageos.projection.utils.HardwareUtils;
@@ -76,6 +77,16 @@ public class ProjectionSettingsFragment extends PreferenceFragmentCompat {
                         Log.e(TAG, "unable to start autofocus test", e);
                         return false;
                     }
+                });
+
+        findPreference(ProjectionSettings.KEY_AUTO_KEYSTONE)
+                .setOnPreferenceChangeListener((preference, newValue) -> {
+                    if (Boolean.TRUE.equals(newValue)) {
+                        AutoKeystoneService.start(requireContext());
+                    } else {
+                        AutoKeystoneService.stop(requireContext());
+                    }
+                    return true;
                 });
 
         findPreference("prj_mode")

@@ -152,4 +152,58 @@ public final class ProjectionSettings {
     public static int clampZoom(int zoom) {
         return Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, zoom));
     }
+
+    // Auto keystone
+    public static final String KEY_AUTO_KEYSTONE = "auto_keystone";
+
+    public static boolean getAutoKeystone(Context context) {
+        return prefs(context).getBoolean(KEY_AUTO_KEYSTONE, false);
+    }
+
+    public static void setAutoKeystone(Context context, boolean enabled) {
+        prefs(context).edit().putBoolean(KEY_AUTO_KEYSTONE, enabled).apply();
+    }
+
+    // Accelerometer axis mapping
+    public static final String KEY_AXIS_MAP = "sensor_axis_map";
+    /**
+     * {srcX, srcY, srcZ, signX, signY, signZ}. The stock library expects the
+     * raw driver axes the stock app reads from xyz_data; the Android sensor
+     * HAL (gsensor.cfg: xy_revert=true, direct_z=false) reports chip values
+     * with x/y swapped and z inverted, so we invert that here.
+     */
+    public static final int[] DEFAULT_AXIS_MAP = {1, 0, 2, 1, 1, -1};
+
+    /**
+     * Returns {srcX, srcY, srcZ, signX, signY, signZ}: for each output axis, the
+     * index of the sensor value to use and its sign. Falls back to the identity
+     * map when the stored value is malformed or not a permutation.
+     */
+    public static int[] getAxisMap(Context context) {
+        String s = prefs(context).getString(KEY_AXIS_MAP, null);
+        if (s == null) return DEFAULT_AXIS_MAP.clone();
+
+        String[] parts = s.split(",");
+        if (parts.length != 6) return DEFAULT_AXIS_MAP.clone();
+
+        int[] out = new int[6];
+        try {
+            for (int i = 0; i < 6; i++) {
+                out[i] = Integer.parseInt(parts[i].trim());
+            }
+        } catch (NumberFormatException ignored) {
+            return DEFAULT_AXIS_MAP.clone();
+        }
+
+        for (int i = 0; i < 3; i++) {
+            if (out[i] < 0 || out[i] > 2) return DEFAULT_AXIS_MAP.clone();
+        }
+        if (out[0] == out[1] || out[0] == out[2] || out[1] == out[2]) {
+            return DEFAULT_AXIS_MAP.clone();
+        }
+        for (int i = 3; i < 6; i++) {
+            out[i] = out[i] < 0 ? -1 : 1;
+        }
+        return out;
+    }
 }

@@ -62,6 +62,10 @@
         <service
             android:name=".focus.FocusTriggerService"
             android:exported="false" />
+
+        <service
+            android:name=".keystone.AutoKeystoneService"
+            android:exported="false" />
     </application>
 
 </manifest>
