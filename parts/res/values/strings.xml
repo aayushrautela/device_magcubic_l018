@@ -17,4 +17,24 @@
     <string name="keystone">Keystone</string>
     <string name="manual_keystone">Manual Keystone</string>
     <string name="reset_keystone">Reset to defaults</string>
+
+    <string name="sound">Sound</string>
+    <string name="eq_preset">Equalizer preset</string>
+    <string name="eq_custom">Custom equalizer</string>
+    <string name="eq_preset_flat">Flat</string>
+    <string name="eq_preset_music">Music</string>
+    <string name="eq_preset_movie">Movie</string>
+    <string name="eq_preset_voice">Voice</string>
+    <string name="eq_preset_bass">Bass boost</string>
+    <string name="eq_preset_custom">Custom</string>
+    <string name="eq_band_31">31 Hz</string>
+    <string name="eq_band_62">62 Hz</string>
+    <string name="eq_band_125">125 Hz</string>
+    <string name="eq_band_250">250 Hz</string>
+    <string name="eq_band_500">500 Hz</string>
+    <string name="eq_band_1k">1 kHz</string>
+    <string name="eq_band_2k">2 kHz</string>
+    <string name="eq_band_4k">4 kHz</string>
+    <string name="eq_band_8k">8 kHz</string>
+    <string name="eq_band_16k">16 kHz</string>
 </resources>

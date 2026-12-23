@@ -15,7 +15,6 @@ vendor/etc/audio_platform_devices.xml
 vendor/etc/audio_userconfig.ini
 vendor/etc/cedarSE/audio_device_desc.xml
 vendor/etc/cedarSE/audio_sw_delay_param.xml
-vendor/etc/cedarSE/audio_sw_eq_param.xml
 vendor/etc/cedarSE/audio_sw_pass_filter_param.xml
 vendor/etc/cedarSE/audio_sw_route_param.xml
 vendor/etc/cedarSE/audio_sw_volume_param.xml
