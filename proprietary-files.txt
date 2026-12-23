@@ -15,7 +15,6 @@ vendor/etc/audio_platform_devices.xml
 vendor/etc/audio_userconfig.ini
 vendor/etc/cedarSE/audio_device_desc.xml
 vendor/etc/cedarSE/audio_sw_delay_param.xml
-vendor/etc/cedarSE/audio_sw_eq_param.xml
 vendor/etc/cedarSE/audio_sw_pass_filter_param.xml
 vendor/etc/cedarSE/audio_sw_route_param.xml
 vendor/etc/cedarSE/audio_sw_volume_param.xml
@@ -86,6 +85,11 @@ vendor/lib/libksc.so
 vendor/lib/librender.so
 vendor/lib/vendor.display.config@1.0-impl.so
 vendor/lib/vendor.display.config@1.0.so:vendor/lib/vendor.display.config@1.0-v34.so;FIX_SONAME
+
+# DRM
+vendor/bin/hw/android.hardware.drm-service-lazy.widevine
+vendor/etc/init/android.hardware.drm-service-lazy.widevine.rc
+vendor/etc/vintf/manifest/manifest_android.hardware.drm-service.widevine.xml
 
 # HDMI
 vendor/lib/hw/hdmi_cec.hermes.so

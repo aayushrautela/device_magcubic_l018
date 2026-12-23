@@ -9,6 +9,11 @@
     <string name="project_mode_1">Front projection</string>
     <string name="project_mode_2">Ceiling projection</string>
 
+    <string name="prj_mode">Brightness mode</string>
+    <string name="prj_mode_0">Standard</string>
+    <string name="prj_mode_1">Eco</string>
+    <string name="prj_mode_2">Bright</string>
+
     <string name="keystone">Keystone</string>
     <string name="manual_keystone">Manual Keystone</string>
     <string name="digital_zoom">Digital zoom</string>
@@ -16,4 +21,24 @@
     <string name="autofocus">Autofocus</string>
     <string name="test_autofocus">Test autofocus</string>
     <string name="test_autofocus_summary">Start one autofocus run</string>
+
+    <string name="sound">Sound</string>
+    <string name="eq_preset">Equalizer preset</string>
+    <string name="eq_custom">Custom equalizer</string>
+    <string name="eq_preset_flat">Flat</string>
+    <string name="eq_preset_music">Music</string>
+    <string name="eq_preset_movie">Movie</string>
+    <string name="eq_preset_voice">Voice</string>
+    <string name="eq_preset_bass">Bass boost</string>
+    <string name="eq_preset_custom">Custom</string>
+    <string name="eq_band_31">31 Hz</string>
+    <string name="eq_band_62">62 Hz</string>
+    <string name="eq_band_125">125 Hz</string>
+    <string name="eq_band_250">250 Hz</string>
+    <string name="eq_band_500">500 Hz</string>
+    <string name="eq_band_1k">1 kHz</string>
+    <string name="eq_band_2k">2 kHz</string>
+    <string name="eq_band_4k">4 kHz</string>
+    <string name="eq_band_8k">8 kHz</string>
+    <string name="eq_band_16k">16 kHz</string>
 </resources>

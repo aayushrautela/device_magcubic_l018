@@ -25,4 +25,22 @@
         <item>0</item>
         <item>2</item>
     </string-array>
+
+    <string-array name="eq_preset_entries">
+        <item>@string/eq_preset_flat</item>
+        <item>@string/eq_preset_music</item>
+        <item>@string/eq_preset_movie</item>
+        <item>@string/eq_preset_voice</item>
+        <item>@string/eq_preset_bass</item>
+        <item>@string/eq_preset_custom</item>
+    </string-array>
+
+    <string-array name="eq_preset_values">
+        <item>flat</item>
+        <item>music</item>
+        <item>movie</item>
+        <item>voice</item>
+        <item>bass</item>
+        <item>custom</item>
+    </string-array>
 </resources>

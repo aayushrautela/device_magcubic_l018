@@ -1,0 +1,166 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<audio_sw_eq_param version="2.10.0-later">
+  <param_tree>
+    <param path="OUT_SPK" param_id="0" enable="0" />
+    <param path="OUT_HP" param_id="1" enable="0" />
+    <param path="OUT_OWA" param_id="2" enable="0" />
+    <param path="OUT_ARC" param_id="3" enable="0" />
+  </param_tree>
+  <param_unit_pool>
+    <param_unit param_id="0">
+      <param name="diff_param" value="0" />
+      <param name="channels" value="2" />
+      <param name="bin_num" value="10" />
+      <param name="samplerate" value="48000" />
+      <param name="overall_gain" value="2.00" />
+      <param name="BQ1" value="4,100,0.00,1.00,1" />
+      <param name="BQ2" value="0,500,0.00,1.00,1" />
+      <param name="BQ3" value="1,2000,1.00,1.00,1" />
+      <param name="BQ4" value="1,4000,3.00,1.00,1" />
+      <param name="BQ5" value="1,6000,3.00,1.00,1" />
+      <param name="BQ6" value="1,8000,2.00,1.00,1" />
+      <param name="BQ7" value="1,10000,3.00,1.00,1" />
+      <param name="BQ8" value="1,12000,2.00,1.00,1" />
+      <param name="BQ9" value="2,14000,1.00,1.00,1" />
+      <param name="BQ10" value="3,18000,0.00,1.00,1" />
+    </param_unit>
+    <param_unit param_id="1">
+      <param name="diff_param" value="0" />
+      <param name="channels" value="2" />
+      <param name="bin_num" value="10" />
+      <param name="samplerate" value="48000" />
+      <param name="overall_gain" value="4.00" />
+      <param name="BQ1" value="4,100,2.00,1.00,1" />
+      <param name="BQ2" value="0,500,2.00,1.00,1" />
+      <param name="BQ3" value="1,2000,2.00,1.00,1" />
+      <param name="BQ4" value="1,4000,2.00,1.00,1" />
+      <param name="BQ5" value="1,6000,2.00,1.00,1" />
+      <param name="BQ6" value="1,8000,2.00,1.00,1" />
+      <param name="BQ7" value="1,10000,3.00,1.00,1" />
+      <param name="BQ8" value="1,12000,3.00,1.00,1" />
+      <param name="BQ9" value="2,14000,3.00,1.00,1" />
+      <param name="BQ10" value="3,18000,3.00,1.00,1" />
+    </param_unit>
+    <param_unit param_id="2">
+      <param name="diff_param" value="0" />
+      <param name="channels" value="2" />
+      <param name="bin_num" value="10" />
+      <param name="samplerate" value="48000" />
+      <param name="overall_gain" value="2.00" />
+      <param name="BQ1" value="4,102,0.00,1.00,1" />
+      <param name="BQ2" value="0,500,-3.00,1.00,1" />
+      <param name="BQ3" value="1,2000,1.00,1.00,1" />
+      <param name="BQ4" value="1,4000,2.00,1.00,1" />
+      <param name="BQ5" value="1,6000,1.00,1.00,1" />
+      <param name="BQ6" value="1,8000,-1.00,1.00,1" />
+      <param name="BQ7" value="1,10000,-1.00,1.00,1" />
+      <param name="BQ8" value="1,12000,-1.00,1.00,1" />
+      <param name="BQ9" value="2,14000,-1.00,1.00,1" />
+      <param name="BQ10" value="3,18000,-4.00,1.00,1" />
+    </param_unit>
+    <param_unit param_id="3">
+      <param name="diff_param" value="0" />
+      <param name="channels" value="2" />
+      <param name="bin_num" value="10" />
+      <param name="samplerate" value="48000" />
+      <param name="overall_gain" value="3.00" />
+      <param name="BQ1" value="4,103,0.00,1.00,1" />
+      <param name="BQ2" value="0,500,-3.00,1.00,1" />
+      <param name="BQ3" value="1,2000,1.00,1.00,1" />
+      <param name="BQ4" value="1,4000,2.00,1.00,1" />
+      <param name="BQ5" value="1,6000,1.00,1.00,1" />
+      <param name="BQ6" value="1,8000,-1.00,1.00,1" />
+      <param name="BQ7" value="1,10000,-1.00,1.00,1" />
+      <param name="BQ8" value="1,12000,-1.00,1.00,1" />
+      <param name="BQ9" value="2,14000,-1.00,1.00,1" />
+      <param name="BQ10" value="3,18000,-4.00,1.00,1" />
+    </param_unit>
+  </param_unit_pool>
+  <template_unit_pool>
+    <param_unit param_name="STANDARD">
+      <param name="diff_param" value="0" />
+      <param name="channels" value="2" />
+      <param name="bin_num" value="10" />
+      <param name="samplerate" value="48000" />
+      <param name="overall_gain" value="0" />
+      <param name="BQ1" value="4,100,0,1,1" />
+      <param name="BQ2" value="0,500,0,1,1" />
+      <param name="BQ3" value="1,2000,0,1,1" />
+      <param name="BQ4" value="1,4000,0,1,1" />
+      <param name="BQ5" value="1,6000,0,1,1" />
+      <param name="BQ6" value="1,8000,0,1,1" />
+      <param name="BQ7" value="1,10000,0,1,1" />
+      <param name="BQ8" value="1,12000,0,1,1" />
+      <param name="BQ9" value="2,14000,0,1,1" />
+      <param name="BQ10" value="3,18000,0,1,1" />
+    </param_unit>
+    <param_unit param_name="MUSIC">
+      <param name="diff_param" value="0" />
+      <param name="channels" value="2" />
+      <param name="bin_num" value="10" />
+      <param name="samplerate" value="48000" />
+      <param name="overall_gain" value="5" />
+      <param name="BQ1" value="4,100,1,1,1" />
+      <param name="BQ2" value="0,500,1,1,1" />
+      <param name="BQ3" value="1,2000,1,1,1" />
+      <param name="BQ4" value="1,4000,1,1,1" />
+      <param name="BQ5" value="1,6000,1,1,1" />
+      <param name="BQ6" value="1,8000,1,1,1" />
+      <param name="BQ7" value="1,10000,1,1,1" />
+      <param name="BQ8" value="1,12000,1,1,1" />
+      <param name="BQ9" value="2,14000,1,1,1" />
+      <param name="BQ10" value="3,18000,1,1,1" />
+    </param_unit>
+    <param_unit param_name="MOVIE">
+      <param name="diff_param" value="0" />
+      <param name="channels" value="2" />
+      <param name="bin_num" value="10" />
+      <param name="samplerate" value="48000" />
+      <param name="overall_gain" value="6" />
+      <param name="BQ1" value="4,100,2,1,1" />
+      <param name="BQ2" value="0,500,2,1,1" />
+      <param name="BQ3" value="1,2000,2,1,1" />
+      <param name="BQ4" value="1,4000,2,1,1" />
+      <param name="BQ5" value="1,6000,2,1,1" />
+      <param name="BQ6" value="1,8000,2,1,1" />
+      <param name="BQ7" value="1,10000,2,1,1" />
+      <param name="BQ8" value="1,12000,2,1,1" />
+      <param name="BQ9" value="2,14000,2,1,1" />
+      <param name="BQ10" value="3,18000,2,1,1" />
+    </param_unit>
+    <param_unit param_name="NEWS">
+      <param name="diff_param" value="0" />
+      <param name="channels" value="2" />
+      <param name="bin_num" value="10" />
+      <param name="samplerate" value="48000" />
+      <param name="overall_gain" value="7" />
+      <param name="BQ1" value="4,100,3,1,1" />
+      <param name="BQ2" value="0,500,3,1,1" />
+      <param name="BQ3" value="1,2000,3,1,1" />
+      <param name="BQ4" value="1,4000,3,1,1" />
+      <param name="BQ5" value="1,6000,3,1,1" />
+      <param name="BQ6" value="1,8000,3,1,1" />
+      <param name="BQ7" value="1,10000,3,1,1" />
+      <param name="BQ8" value="1,12000,3,1,1" />
+      <param name="BQ9" value="2,14000,3,1,1" />
+      <param name="BQ10" value="3,18000,3,1,1" />
+    </param_unit>
+    <param_unit param_name="USER">
+      <param name="diff_param" value="0" />
+      <param name="channels" value="2" />
+      <param name="bin_num" value="10" />
+      <param name="samplerate" value="48000" />
+      <param name="overall_gain" value="4" />
+      <param name="BQ1" value="4,100,0,1,1" />
+      <param name="BQ2" value="0,500,0,1,1" />
+      <param name="BQ3" value="1,2000,1,1,1" />
+      <param name="BQ4" value="1,4000,3,1,1" />
+      <param name="BQ5" value="1,6000,3,1,1" />
+      <param name="BQ6" value="1,8000,2,1,1" />
+      <param name="BQ7" value="1,10000,2,1,1" />
+      <param name="BQ8" value="1,12000,1,1,1" />
+      <param name="BQ9" value="2,14000,1,1,1" />
+      <param name="BQ10" value="3,18000,0,1,1" />
+    </param_unit>
+  </template_unit_pool>
+</audio_sw_eq_param>

@@ -9,6 +9,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 
+import org.lineageos.projection.audio.EQControlWrapper;
 import org.lineageos.projection.focus.FocusTriggerService;
 import org.lineageos.projection.keystone.KeystoneController;
 import org.lineageos.projection.rotation.RotationController;
@@ -22,5 +23,17 @@ public class BootCompletedReceiver extends BroadcastReceiver {
         KeystoneController.applySaved(context);
         HardwareUtils.setPrjMode(ProjectionSettings.getPrjMode(context));
         context.startService(new Intent(context, FocusTriggerService.class));
+        applySavedEqualizer(context);
+    }
+
+    /**
+     * The audio server forgets attached effects on reboot, so re-apply the
+     * equalizer preset the user picked.
+     */
+    private static void applySavedEqualizer(Context context) {
+        String preset = ProjectionSettings.getEqPreset(context);
+        int[] gains = EQControlWrapper.resolveGains(preset,
+                ProjectionSettings.getEqBands(context));
+        new Thread(() -> EQControlWrapper.apply(gains), "equalizer-boot").start();
     }
 }

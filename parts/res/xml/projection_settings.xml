@@ -59,4 +59,122 @@
             android:title="@string/test_autofocus"
             android:summary="@string/test_autofocus_summary" />
     </androidx.preference.PreferenceCategory>
+
+    <androidx.preference.PreferenceCategory
+        android:key="sound_category"
+        android:title="@string/sound">
+
+        <androidx.preference.ListPreference
+            android:key="eq_preset"
+            android:title="@string/eq_preset"
+            android:entries="@array/eq_preset_entries"
+            android:entryValues="@array/eq_preset_values"
+            android:persistent="false"
+            app:useSimpleSummaryProvider="true" />
+    </androidx.preference.PreferenceCategory>
+
+    <androidx.preference.PreferenceCategory
+        android:key="eq_custom_category"
+        android:title="@string/eq_custom">
+
+        <androidx.preference.SeekBarPreference
+            android:key="eq_band_0"
+            android:title="@string/eq_band_31"
+            android:defaultValue="0"
+            android:max="12"
+            android:persistent="false"
+            app:min="-12"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
+        <androidx.preference.SeekBarPreference
+            android:key="eq_band_1"
+            android:title="@string/eq_band_62"
+            android:defaultValue="0"
+            android:max="12"
+            android:persistent="false"
+            app:min="-12"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
+        <androidx.preference.SeekBarPreference
+            android:key="eq_band_2"
+            android:title="@string/eq_band_125"
+            android:defaultValue="0"
+            android:max="12"
+            android:persistent="false"
+            app:min="-12"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
+        <androidx.preference.SeekBarPreference
+            android:key="eq_band_3"
+            android:title="@string/eq_band_250"
+            android:defaultValue="0"
+            android:max="12"
+            android:persistent="false"
+            app:min="-12"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
+        <androidx.preference.SeekBarPreference
+            android:key="eq_band_4"
+            android:title="@string/eq_band_500"
+            android:defaultValue="0"
+            android:max="12"
+            android:persistent="false"
+            app:min="-12"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
+        <androidx.preference.SeekBarPreference
+            android:key="eq_band_5"
+            android:title="@string/eq_band_1k"
+            android:defaultValue="0"
+            android:max="12"
+            android:persistent="false"
+            app:min="-12"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
+        <androidx.preference.SeekBarPreference
+            android:key="eq_band_6"
+            android:title="@string/eq_band_2k"
+            android:defaultValue="0"
+            android:max="12"
+            android:persistent="false"
+            app:min="-12"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
+        <androidx.preference.SeekBarPreference
+            android:key="eq_band_7"
+            android:title="@string/eq_band_4k"
+            android:defaultValue="0"
+            android:max="12"
+            android:persistent="false"
+            app:min="-12"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
+        <androidx.preference.SeekBarPreference
+            android:key="eq_band_8"
+            android:title="@string/eq_band_8k"
+            android:defaultValue="0"
+            android:max="12"
+            android:persistent="false"
+            app:min="-12"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
+        <androidx.preference.SeekBarPreference
+            android:key="eq_band_9"
+            android:title="@string/eq_band_16k"
+            android:defaultValue="0"
+            android:max="12"
+            android:persistent="false"
+            app:min="-12"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+    </androidx.preference.PreferenceCategory>
 </androidx.preference.PreferenceScreen>
