@@ -11,6 +11,7 @@ import android.content.Intent;
 
 import org.lineageos.projection.keystone.KeystoneController;
 import org.lineageos.projection.rotation.RotationController;
+import org.lineageos.projection.utils.HardwareUtils;
 
 public class BootCompletedReceiver extends BroadcastReceiver {
     @Override
@@ -18,5 +19,6 @@ public class BootCompletedReceiver extends BroadcastReceiver {
         if (!Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())) return;
         RotationController.apply(ProjectionSettings.getOrientation(context));
         KeystoneController.applySaved(context);
+        HardwareUtils.setPrjMode(ProjectionSettings.getPrjMode(context));
     }
 }
