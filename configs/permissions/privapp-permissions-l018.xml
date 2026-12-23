@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<permissions>
+    <!-- VideoInputService keeps its stock signature and therefore needs an allowlist
+         for signature|privileged permissions used to register the HDMI TV input. -->
+    <privapp-permissions package="com.softwinner.vis">
+        <permission name="android.permission.BIND_TV_INPUT" />
+        <permission name="android.permission.HDMI_CEC" />
+        <permission name="android.permission.MODIFY_AUDIO_ROUTING" />
+        <permission name="android.permission.TV_INPUT_HARDWARE" />
+        <permission name="android.permission.WRITE_MEDIA_STORAGE" />
+        <permission name="com.android.providers.tv.permission.ACCESS_ALL_EPG_DATA" />
+        <permission name="com.android.providers.tv.permission.READ_EPG_DATA" />
+        <permission name="com.android.providers.tv.permission.WRITE_EPG_DATA" />
+        <permission name="com.android.tv.permission.RECEIVE_INPUT_EVENT" />
+    </privapp-permissions>
+</permissions>

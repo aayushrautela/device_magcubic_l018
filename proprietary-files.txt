@@ -91,6 +91,11 @@ vendor/lib/vendor.display.config@1.0.so:vendor/lib/vendor.display.config@1.0-v34
 vendor/lib/hw/hdmi_cec.hermes.so
 vendor/lib/hw/tv_input.hermes.so
 
+# HDMI TV Input
+priv-app/VideoInputService/VideoInputService.apk;PRESIGNED
+framework/com.softwinner.tv.jar
+etc/permissions/com.softwinner.tv.xml
+
 # Kernel
 vendor/etc/bpf-override/gpuWork.o
 vendor/etc/bpf-override/netd.o
