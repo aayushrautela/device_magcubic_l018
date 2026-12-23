@@ -99,6 +99,13 @@ bool Configure(Capture* capture) {
     return true;
 }
 
+bool SetControl(int fd, uint32_t id, int32_t value) {
+    v4l2_control control{};
+    control.id = id;
+    control.value = value;
+    return Ioctl(fd, VIDIOC_S_CTRL, &control);
+}
+
 Capture* OpenCapture(const char* path) {
     auto capture = new Capture();
     capture->fd = ::open(path, O_RDWR | O_NONBLOCK | O_CLOEXEC);
@@ -131,6 +138,21 @@ Java_org_lineageos_projection_focus_V4l2Capture_open(
     Capture* capture = OpenCapture(chars);
     env->ReleaseStringUTFChars(path, chars);
     return reinterpret_cast<jlong>(capture);
+}
+
+extern "C" JNIEXPORT jboolean JNICALL
+Java_org_lineageos_projection_focus_V4l2Capture_setExposure(
+        JNIEnv*, jclass, jlong handle, jint exposure) {
+    auto* capture = reinterpret_cast<Capture*>(handle);
+    if (!capture || capture->fd < 0 || exposure < 1) return JNI_FALSE;
+
+    // The stock L018 native routine first switches off automatic exposure and
+    // then writes V4L2_CID_EXPOSURE_ABSOLUTE. Some UVC drivers reject the
+    // former even though they accept the latter, so the absolute exposure is
+    // the required result of this helper.
+    SetControl(capture->fd, V4L2_CID_EXPOSURE_AUTO, V4L2_EXPOSURE_MANUAL);
+    return SetControl(capture->fd, V4L2_CID_EXPOSURE_ABSOLUTE, exposure)
+            ? JNI_TRUE : JNI_FALSE;
 }
 
 extern "C" JNIEXPORT jbyteArray JNICALL

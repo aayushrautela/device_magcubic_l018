@@ -15,6 +15,7 @@ final class V4l2Capture {
 
     static native boolean canOpen(String path);
     static native long open(String path);
+    static native boolean setExposure(long handle, int exposure);
     static native byte[] readLuma(long handle);
     static native void close(long handle);
 }

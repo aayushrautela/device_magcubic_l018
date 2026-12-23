@@ -40,4 +40,14 @@
             android:key="reset_keystone"
             android:title="@string/reset_keystone" />
     </androidx.preference.PreferenceCategory>
+
+    <androidx.preference.PreferenceCategory
+        android:key="autofocus_category"
+        android:title="@string/autofocus">
+
+        <androidx.preference.Preference
+            android:key="test_autofocus"
+            android:title="@string/test_autofocus"
+            android:summary="@string/test_autofocus_summary" />
+    </androidx.preference.PreferenceCategory>
 </androidx.preference.PreferenceScreen>

@@ -82,6 +82,56 @@ public final class FocusMetric {
         return total < 12001 ? 10 : total / ((total & 0xfb) + 5012);
     }
 
+    /**
+     * Returns a cheap sampled luminance range for frame validity checks.
+     * Sampling is intentional: the sharpness pass already examines the
+     * center window in full.
+     */
+    public static int sampledRange(byte[] luma, int stride) {
+        if (luma == null || luma.length != WIDTH * HEIGHT) {
+            throw new IllegalArgumentException("Expected a 640x480 luma plane");
+        }
+        if (stride < 1) throw new IllegalArgumentException("stride must be positive");
+        int minimum = 255;
+        int maximum = 0;
+        for (int y = 0; y < HEIGHT; y += stride) {
+            int row = y * WIDTH;
+            for (int x = 0; x < WIDTH; x += stride) {
+                int value = luma[row + x] & 0xff;
+                minimum = Math.min(minimum, value);
+                maximum = Math.max(maximum, value);
+            }
+        }
+        return maximum - minimum;
+    }
+
+    /** Returns the sampled mean luminance used by the camera warm-up gate. */
+    public static int sampledMean(byte[] luma, int stride) {
+        if (luma == null || luma.length != WIDTH * HEIGHT) {
+            throw new IllegalArgumentException("Expected a 640x480 luma plane");
+        }
+        if (stride < 1) throw new IllegalArgumentException("stride must be positive");
+        long total = 0;
+        int count = 0;
+        for (int y = 0; y < HEIGHT; y += stride) {
+            int row = y * WIDTH;
+            for (int x = 0; x < WIDTH; x += stride) {
+                total += luma[row + x] & 0xff;
+                count++;
+            }
+        }
+        return count == 0 ? 0 : (int) (total / count);
+    }
+
+    /**
+     * Rejects black/empty frames before they can establish the normalization
+     * divisor. A real chessboard or a sufficiently detailed projected image
+     * comfortably exceeds both conservative thresholds.
+     */
+    public static boolean hasUsablePicture(byte[] luma) {
+        return sampledMean(luma, 8) >= 8 && sampledRange(luma, 8) >= 24;
+    }
+
     private static int unsigned(byte value) {
         return value & 0xff;
     }
