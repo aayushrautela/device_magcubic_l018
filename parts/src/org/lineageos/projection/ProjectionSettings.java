@@ -17,7 +17,10 @@ public final class ProjectionSettings {
 
     // Keystone
     public static final String KEY_KEYSTONE_CORNERS = "keystone_corners";
+    public static final String KEY_KEYSTONE_ZOOM = "keystone_zoom";
     public static final int CORNER_VALUE_COUNT = 8;
+    public static final int MIN_ZOOM = 0;
+    public static final int MAX_ZOOM = 20;
     public static final int LIMIT_X = 320;
     public static final int LIMIT_Y = 180;
     // Index order: TL x,y  TR x,y  BL x,y  BR x,y
@@ -66,5 +69,31 @@ public final class ProjectionSettings {
 
     public static int clampCorner(int index, int value) {
         return Math.max(CORNER_MIN[index], Math.min(CORNER_MAX[index], value));
+    }
+
+    // Digital zoom
+    public static int getZoom(Context context) {
+        Object value = prefs(context).getAll().get(KEY_KEYSTONE_ZOOM);
+        if (value instanceof Integer) {
+            return clampZoom((Integer) value);
+        }
+        if (value instanceof String) {
+            try {
+                return clampZoom(Integer.parseInt((String) value));
+            } catch (NumberFormatException ignored) {
+                // fall through
+            }
+        }
+        return MIN_ZOOM;
+    }
+
+    public static void setZoom(Context context, int zoom) {
+        prefs(context).edit()
+                .putInt(KEY_KEYSTONE_ZOOM, clampZoom(zoom))
+                .apply();
+    }
+
+    public static int clampZoom(int zoom) {
+        return Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, zoom));
     }
 }

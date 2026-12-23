@@ -11,5 +11,6 @@
 
     <string name="keystone">Keystone</string>
     <string name="manual_keystone">Manual Keystone</string>
+    <string name="digital_zoom">Digital zoom</string>
     <string name="reset_keystone">Reset to defaults</string>
 </resources>

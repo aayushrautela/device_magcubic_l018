@@ -74,11 +74,13 @@ public final class DisplayConfigWrapper {
     }
 
     /**
-     * Sends the four corner positions in panel pixels
+     * Sends the zoom percentage (100 = none) and the four corner positions
+     * in panel pixels.
      * Order: top-left, top-right, bottom-left, bottom-right
      * Returns true on success
      */
-    public static void keystoneSetCoordinates(int tlx, int tly, int trx, int try_,
+    public static void keystoneSetCoordinates(float zoomX, float zoomY,
+                                              int tlx, int tly, int trx, int try_,
                                               int blx, int bly, int brx, int bry) {
         IHwBinder binder = getService();
         if (binder == null) {
@@ -86,7 +88,8 @@ public final class DisplayConfigWrapper {
             return;
         }
         if (DEBUG) {
-            Log.d(TAG, "keystoneSetCoordinates: TL=" + tlx + "," + tly + " TR=" + trx + "," + try_
+            Log.d(TAG, "keystoneSetCoordinates: zoom=" + zoomX + "," + zoomY
+                    + " TL=" + tlx + "," + tly + " TR=" + trx + "," + try_
                     + " BL=" + blx + "," + bly + " BR=" + brx + "," + bry);
         }
 
@@ -94,8 +97,8 @@ public final class DisplayConfigWrapper {
         HwParcel reply = new HwParcel();
         try {
             request.writeInterfaceToken(IFACE);
-            request.writeFloat(100f);   // zoom x (100 = none)
-            request.writeFloat(100f);   // zoom y
+            request.writeFloat(zoomX);
+            request.writeFloat(zoomY);
             writePoint(request, tlx, tly);
             writePoint(request, trx, try_);
             writePoint(request, blx, bly);

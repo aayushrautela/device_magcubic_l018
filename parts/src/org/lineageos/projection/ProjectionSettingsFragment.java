@@ -24,6 +24,14 @@ public class ProjectionSettingsFragment extends PreferenceFragmentCompat {
                     return true;
                 });
 
+        findPreference(ProjectionSettings.KEY_KEYSTONE_ZOOM)
+                .setOnPreferenceChangeListener((preference, newValue) -> {
+                    if (!(newValue instanceof Integer)) return false;
+                    ProjectionSettings.setZoom(requireContext(), (Integer) newValue);
+                    KeystoneController.applySaved(requireContext());
+                    return true;
+                });
+
         findPreference("reset_keystone")
                 .setOnPreferenceClickListener(preference -> {
                     KeystoneController.reset(requireContext());
