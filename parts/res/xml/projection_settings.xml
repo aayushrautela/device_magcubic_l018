@@ -36,6 +36,15 @@
                 android:targetClass="org.lineageos.projection.keystone.KeystoneActivity" />
         </androidx.preference.Preference>
 
+        <androidx.preference.SeekBarPreference
+            android:key="keystone_zoom"
+            android:title="@string/digital_zoom"
+            android:defaultValue="0"
+            android:max="20"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
         <androidx.preference.Preference
             android:key="reset_keystone"
             android:title="@string/reset_keystone" />

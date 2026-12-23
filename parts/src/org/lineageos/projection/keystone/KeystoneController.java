@@ -16,7 +16,10 @@ public final class KeystoneController {
 
     /** Sends the corner offsets to the hardware */
     public static void apply(Context context, int[] offsets) {
-        HardwareUtils.setKeystoneCorners(context, offsets);
+        int[] panel = HardwareUtils.panelSize(context);
+        int zoom = ProjectionSettings.getZoom(context);
+        HardwareUtils.setKeystoneCorners(
+                context, KeystoneZoom.apply(offsets, panel[0], panel[1], zoom));
     }
 
     /** Saves the offsets, then sends them to the hardware. */

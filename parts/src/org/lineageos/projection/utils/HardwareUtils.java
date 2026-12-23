@@ -59,7 +59,7 @@ public final class HardwareUtils {
     }
 
     /** Returns {width, height} of the native panel, always landscape */
-    static int[] panelSize(Context context) {
+    public static int[] panelSize(Context context) {
         String prop = SystemProperties.get(PROP_PANEL_SIZE, "");
         Matcher m = SIZE_PATTERN.matcher(prop);
         if (m.find()) {
