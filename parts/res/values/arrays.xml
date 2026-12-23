@@ -43,4 +43,18 @@
         <item>bass</item>
         <item>custom</item>
     </string-array>
+
+    <string-array name="picture_mode_entries">
+        <item>@string/picture_mode_standard</item>
+        <item>@string/picture_mode_cinema</item>
+        <item>@string/picture_mode_vivid</item>
+        <item>@string/picture_mode_custom</item>
+    </string-array>
+
+    <string-array name="picture_mode_values">
+        <item>standard</item>
+        <item>cinema</item>
+        <item>vivid</item>
+        <item>custom</item>
+    </string-array>
 </resources>

@@ -25,6 +25,154 @@
         app:useSimpleSummaryProvider="true" />
 
     <androidx.preference.PreferenceCategory
+        android:key="picture_category"
+        android:title="@string/picture">
+
+        <androidx.preference.ListPreference
+            android:key="picture_mode"
+            android:title="@string/picture_mode"
+            android:entries="@array/picture_mode_entries"
+            android:entryValues="@array/picture_mode_values"
+            android:persistent="false"
+            app:useSimpleSummaryProvider="true" />
+    </androidx.preference.PreferenceCategory>
+
+    <androidx.preference.PreferenceCategory
+        android:key="picture_custom_category"
+        android:title="@string/picture_custom">
+
+        <androidx.preference.SeekBarPreference
+            android:key="pq_brightness"
+            android:title="@string/pq_brightness"
+            android:defaultValue="50"
+            android:max="100"
+            android:persistent="false"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
+        <androidx.preference.SeekBarPreference
+            android:key="pq_contrast"
+            android:title="@string/pq_contrast"
+            android:defaultValue="50"
+            android:max="100"
+            android:persistent="false"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
+        <androidx.preference.SeekBarPreference
+            android:key="pq_saturation"
+            android:title="@string/pq_saturation"
+            android:defaultValue="50"
+            android:max="100"
+            android:persistent="false"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
+        <androidx.preference.SeekBarPreference
+            android:key="pq_hue"
+            android:title="@string/pq_hue"
+            android:defaultValue="50"
+            android:max="100"
+            android:persistent="false"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
+        <androidx.preference.SeekBarPreference
+            android:key="pq_sharpness"
+            android:title="@string/pq_sharpness"
+            android:defaultValue="50"
+            android:max="100"
+            android:persistent="false"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
+        <androidx.preference.SeekBarPreference
+            android:key="pq_backlight"
+            android:title="@string/pq_backlight"
+            android:defaultValue="100"
+            android:max="100"
+            android:persistent="false"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
+        <androidx.preference.SeekBarPreference
+            android:key="pq_tnr"
+            android:title="@string/pq_tnr"
+            android:defaultValue="2"
+            android:max="3"
+            android:persistent="false"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
+        <androidx.preference.SeekBarPreference
+            android:key="pq_snr"
+            android:title="@string/pq_snr"
+            android:defaultValue="1"
+            android:max="3"
+            android:persistent="false"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
+        <androidx.preference.SeekBarPreference
+            android:key="pq_gamma"
+            android:title="@string/pq_gamma"
+            android:defaultValue="3"
+            android:max="4"
+            android:persistent="false"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
+        <androidx.preference.SeekBarPreference
+            android:key="pq_color_temperature"
+            android:title="@string/pq_color_temperature"
+            android:defaultValue="0"
+            android:max="2"
+            android:persistent="false"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
+        <androidx.preference.SeekBarPreference
+            android:key="pq_dci"
+            android:title="@string/pq_dci"
+            android:defaultValue="0"
+            android:max="3"
+            android:persistent="false"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
+        <androidx.preference.SeekBarPreference
+            android:key="pq_black_extension"
+            android:title="@string/pq_black_extension"
+            android:defaultValue="1"
+            android:max="3"
+            android:persistent="false"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
+        <androidx.preference.SeekBarPreference
+            android:key="pq_dynamic_backlight"
+            android:title="@string/pq_dynamic_backlight"
+            android:defaultValue="0"
+            android:max="1"
+            android:persistent="false"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+    </androidx.preference.PreferenceCategory>
+
+    <androidx.preference.PreferenceCategory
         android:key="keystone_category"
         android:title="@string/keystone">
 

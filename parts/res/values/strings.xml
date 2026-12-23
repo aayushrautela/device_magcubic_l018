@@ -46,4 +46,26 @@
     <string name="auto_keystone_summary">Correct the picture automatically from the tilt sensor</string>
     <string name="sensor_axis_map">Sensor axis mapping</string>
     <string name="sensor_axis_map_hint">Source axes for x,y,z and their signs, e.g. 0,1,2,1,1,1</string>
+
+    <string name="picture">Picture</string>
+    <string name="picture_mode">Picture mode</string>
+    <string name="picture_mode_vivid">Vivid</string>
+    <string name="picture_mode_standard">Standard</string>
+    <string name="picture_mode_cinema">Cinema</string>
+    <string name="picture_mode_custom">Custom</string>
+    <string name="pq_brightness">Brightness</string>
+    <string name="pq_contrast">Contrast</string>
+    <string name="pq_saturation">Saturation</string>
+    <string name="pq_hue">Hue</string>
+    <string name="pq_sharpness">Sharpness</string>
+
+    <string name="picture_custom">Custom picture</string>
+    <string name="pq_backlight">Backlight</string>
+    <string name="pq_tnr">Noise reduction (TNR)</string>
+    <string name="pq_snr">Noise reduction (SNR)</string>
+    <string name="pq_gamma">Gamma</string>
+    <string name="pq_color_temperature">Color temperature</string>
+    <string name="pq_dci">DCI</string>
+    <string name="pq_black_extension">Black extension</string>
+    <string name="pq_dynamic_backlight">Dynamic backlight</string>
 </resources>
