@@ -11,6 +11,7 @@ import android.os.Looper;
 
 import java.io.Closeable;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -129,7 +130,8 @@ public final class FocusCameraAdapter implements Closeable {
         for (Path entry : entries) {
             Path nameFile = entry.resolve("name");
             if (!Files.isReadable(nameFile)) continue;
-            String name = Files.readString(nameFile).trim().toLowerCase();
+            String name = new String(Files.readAllBytes(nameFile), StandardCharsets.UTF_8)
+                    .trim().toLowerCase();
             if (name.contains("hysd-vaf02") || name.contains("hd camera")) {
                 String node = "/dev/" + entry.getFileName();
                 if (V4l2Capture.canOpen(node)) return node;
@@ -152,8 +154,10 @@ public final class FocusCameraAdapter implements Closeable {
         }
         for (int i = 0; i < 8 && current != null; i++) {
             try {
-                String vendor = Files.readString(current.resolve("idVendor")).trim();
-                String product = Files.readString(current.resolve("idProduct")).trim();
+                String vendor = new String(Files.readAllBytes(current.resolve("idVendor")),
+                        StandardCharsets.UTF_8).trim();
+                String product = new String(Files.readAllBytes(current.resolve("idProduct")),
+                        StandardCharsets.UTF_8).trim();
                 if (L018_USB_VENDOR.equalsIgnoreCase(vendor)
                         && L018_USB_PRODUCT.equalsIgnoreCase(product)) {
                     return true;

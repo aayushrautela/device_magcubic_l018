@@ -53,7 +53,8 @@ public final class SysfsFocusMotor implements FocusMotor {
     @Override
     public State readState() {
         try {
-            return parseState(Files.readString(mNode, StandardCharsets.US_ASCII));
+            return parseState(new String(Files.readAllBytes(mNode),
+                    StandardCharsets.US_ASCII));
         } catch (IOException | RuntimeException e) {
             return State.invalid();
         }
